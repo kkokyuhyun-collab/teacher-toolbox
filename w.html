@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>담벼락</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="lib/font/pretendard.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="lib/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/student.js" defer></script>
+</head>
+<body class="student">
+<header class="wallhead"><div class="say"><h1></h1><p id="question"></p></div></header>
+<main class="wall" id="posts"></main>
+<p class="empty" id="empty">담벼락을 여는 중입니다.</p>
+<div class="write"><button class="btn primary" id="write" type="button" hidden>글 붙이기</button></div>
+<dialog id="form" class="sheet">
+  <form>
+    <h2>글 붙이기</h2>
+    <label>별명<input name="nickname" maxlength="12" required autocomplete="off" placeholder="이름 대신 별명을 적으세요"></label>
+    <label>글<textarea name="body" maxlength="500" rows="5"></textarea></label>
+    <label class="pick">사진 고르기<input name="photo" type="file" accept="image/*"></label>
+    <img id="preview" alt="고른 사진" hidden>
+    <p class="note">얼굴이나 이름, 전화번호가 보이는 사진은 올리지 마세요.</p>
+    <p class="error" role="alert"></p>
+    <div class="row"><button class="btn" id="cancel" type="button">닫기</button><button class="btn primary" id="send">붙이기</button></div>
+  </form>
+</dialog>
+</body>
+</html>

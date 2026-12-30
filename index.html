@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>나만의 교사 도구함</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="lib/font/pretendard.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="lib/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/home.js" defer></script>
+</head>
+<body class="home">
+<main id="login" class="gate" hidden>
+  <form>
+    <h1></h1>
+    <label>이메일<input name="email" type="email" autocomplete="username" required></label>
+    <label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="error" role="alert"></p>
+    <button class="btn primary">도구함 열기</button>
+  </form>
+</main>
+<div id="home" hidden>
+  <header class="top">
+    <h1></h1>
+    <p id="today"></p>
+    <button class="btn quiet" id="logout" type="button">로그아웃</button>
+  </header>
+  <main id="tools"></main>
+</div>
+</body>
+</html>

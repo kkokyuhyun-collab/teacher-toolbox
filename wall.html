@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>담벼락</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="lib/font/pretendard.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="lib/supabase.js" defer></script>
+<script src="lib/qrcode.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/wall.js" defer></script>
+</head>
+<body>
+<div id="list" hidden>
+  <header class="top">
+    <a class="back" href="index.html">도구함</a>
+    <h1>담벼락</h1>
+  </header>
+  <main class="lists">
+    <form id="create">
+      <h2>새 담벼락</h2>
+      <label>제목<input name="title" maxlength="60" required placeholder="예: 오늘 수업에서 궁금한 점"></label>
+      <label>학생에게 할 말<textarea name="question" maxlength="200" rows="3" placeholder="예: 한 가지씩 적어 주세요."></textarea></label>
+      <label class="check"><input name="approve" type="checkbox">내가 확인한 글만 보여 주기</label>
+      <button class="btn primary">만들기</button>
+    </form>
+    <section>
+      <h2>내 담벼락</h2>
+      <ul id="walls"></ul>
+    </section>
+  </main>
+</div>
+
+<div id="board" hidden>
+  <header class="wallhead">
+    <div class="say">
+      <a class="back" href="wall.html">담벼락 목록</a>
+      <h1></h1>
+      <p id="question"></p>
+      <p id="state" aria-live="polite"></p>
+    </div>
+    <div class="join"><button id="qr" type="button" aria-label="QR 크게 보기"></button><button class="btn" id="copy" type="button">주소 복사</button></div>
+  </header>
+  <nav class="bar" aria-label="담벼락 관리">
+    <button class="btn" id="open" type="button"></button>
+    <button class="btn" id="approve" type="button"></button>
+    <button class="btn" id="full" type="button">전체 화면</button>
+    <button class="btn" id="save" type="button">글 내려받기</button>
+    <button class="btn danger" id="remove" type="button">담벼락 지우기</button>
+  </nav>
+  <main class="wall" id="posts"></main>
+  <div class="empty" id="empty"><div id="bigqr"></div><p>QR을 찍고 들어와 첫 글을 붙여 보세요.</p></div>
+</div>
+
+<dialog id="ask" class="ask">
+  <h2></h2><p></p>
+  <div><button class="btn" value="no" type="button">그대로 두기</button><button class="btn danger" value="yes" type="button">지우기</button></div>
+</dialog>
+</body>
+</html>
